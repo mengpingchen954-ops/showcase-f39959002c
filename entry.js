@@ -32,7 +32,7 @@ form.onsubmit=async event=>{
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new Uint8Array([111,253,125,214,52,176,144,79,153,8,29,220,127,91,203,67]),iterations:750000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
   const decrypt=(buf,label)=>crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12),additionalData:encoder.encode(label)},key,buf.slice(12));
   const open=async(url,label,signal)=>decrypt(await get(url,signal),label);
-  if(!pending) pending=get('d/2e661c6fcdfe11d64aa63ae1eb1b255d.bin').catch(e=>{pending=null;throw e});
+  if(!pending) pending=get('d/df3ae15985e79bb6651c0b7576a6c247.bin').catch(e=>{pending=null;throw e});
   const code=await decrypt(await pending,'catalog');
   opened=true;
   pass.value='';pass.type='password';

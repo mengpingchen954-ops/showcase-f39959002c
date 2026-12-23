@@ -18,7 +18,7 @@ async function get(url,signal){
 }
 let pending;
 pass.addEventListener('focus',()=>{
- if(!pending)pending=get('d/e8a51a7b5d9d4766089cbec8d95774de.bin').catch(()=>{pending=null;return null});
+ if(!pending)pending=get('d/e8a51a7b5d9d4766089cbec8d95774de.bin?v=14').catch(()=>{pending=null;return null});
 },{once:true});
 form.onsubmit=async event=>{
  event.preventDefault();
@@ -35,8 +35,8 @@ form.onsubmit=async event=>{
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new Uint8Array([111,253,125,214,52,176,144,79,153,8,29,220,127,91,203,67]),iterations:750000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
   const decrypt=(buf,label)=>crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12),additionalData:encoder.encode(label)},key,buf.slice(12));
   const open=async(url,label,signal)=>decrypt(await get(url,signal),label);
-  if(!pending) pending=get('d/e8a51a7b5d9d4766089cbec8d95774de.bin').catch(e=>{pending=null;throw e});
-  const code=await decrypt((await pending)||await get('d/e8a51a7b5d9d4766089cbec8d95774de.bin'),'catalog');
+  if(!pending) pending=get('d/e8a51a7b5d9d4766089cbec8d95774de.bin?v=14').catch(e=>{pending=null;throw e});
+  const code=await decrypt((await pending)||await get('d/e8a51a7b5d9d4766089cbec8d95774de.bin?v=14'),'catalog');
   opened=true;
   pass.value='';pass.type='password';
   const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
